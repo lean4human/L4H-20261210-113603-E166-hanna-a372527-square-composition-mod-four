@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$. Both substitution and inversion are formal. The denominator $1-2A(x)$ has coefficient of degree zero equal to $1$, so its formal inverse exists. The indices $k,n$ are natural numbers.",
+      "id": "normalization",
+      "lean_fragment": "def hannaA372527IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$",
+      "id": "functional-equation",
+      "lean_fragment": "PowerSeries.subst (A ^ 2) A = X * A * (1 - 2 * A)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that at least one formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfies\n$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$",
+      "id": "normalized-existence",
+      "lean_fragment": "(∃ A, hannaA372527IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such series, put $a(n)=[x^n]A(x)$.",
+      "id": "every-solution-and-coefficients",
+      "lean_fragment": "∀ A, hannaA372527IsGF A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $k\\ge 0$, the coefficient $a(2^k+1)$ is an integer congruent to $2$ modulo $4$.",
+      "id": "shifted-powers-residue-two",
+      "lean_fragment": "(∀ k : ℕ, ∃ m : ℤ, coeff (2 ^ k + 1) A = m ∧ m ≡ 2 [ZMOD 4])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>1$ that has no representation $n=2^k+1$ with $k\\ge 0$, prove that $a(n)$ is an integer congruent to $0$ modulo $4$.",
+      "id": "other-degrees-residue-zero",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (¬ ∃ k : ℕ, n = 2 ^ k + 1) → ∃ m : ℤ, coeff n A = m ∧ m ≡ 0 [ZMOD 4]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS prints $n>0$ in the second clause, but its first term is $a(1)=1$. This statement adopts the endpoint correction $n>1$.",
+      "id": "printed-endpoint-and-correction",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (¬ ∃ k : ℕ, n = 2 ^ k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-806a2a5991a842a27c7a9eec3c15141b7ad03209",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for normalized existence and both integer-witness residue clauses for every normalized rational solution, with the corrected cutoff above one.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A372527. TrureTuring issue #18859 records the correction, and the fixed TrureTuring result gives the formal proof.",
+      "motivation": "The formal square-composition equation gives a sequence with a sparse pattern of nonzero residues modulo four.",
+      "statement": "Show that at least one formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfies\n$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$\nFor every such series, put $a(n)=[x^n]A(x)$. Prove that for every integer $k\\ge 0$, the coefficient $a(2^k+1)$ is an integer congruent to $2$ modulo $4$. For every integer $n>1$ that has no representation $n=2^k+1$ with $k\\ge 0$, prove that $a(n)$ is an integer congruent to $0$ modulo $4$.\n\nOEIS prints $n>0$ in the second clause, but its first term is $a(1)=1$. This statement adopts the endpoint correction $n>1$.",
+      "title": "Hanna’s square-composition congruence modulo 4 (OEIS A372527)"
+    },
+    "zh": {
+      "contribution": "冻结题面要求归一化解存在，并对每个有理系数归一化解要求两条带整数见证的模四同余。第二条使用修正后的严格下界。",
+      "credit": "Paul D. Hanna 在 OEIS A372527 提出原猜想。TrureTuring 工单 #18859 记录端点修正，固定的 TrureTuring 声明给出形式化证明。",
+      "motivation": "这个形式幂级数复合方程给出整数数列，其系数模四的非零余数只出现在二的幂加一的次数。",
+      "statement": "证明至少存在一个形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，满足 $A(0)=0$、$[x]A(x)=1$ 以及\n$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$\n对每个这样的级数，记 $a(n)=[x^n]A(x)$。证明对每个整数 $k\\ge 0$，系数 $a(2^k+1)$ 是与 $2$ 模 $4$ 同余的整数。再证明对每个无法写成 $n=2^k+1$（$k\\ge 0$）的整数 $n>1$，系数 $a(n)$ 是与 $0$ 模 $4$ 同余的整数。\n\nOEIS 原文的第二条写作 $n>0$，但该条目给出的首项为 $a(1)=1$。本题将第二条的范围修正为 $n>1$。",
+      "title": "Hanna 的平方复合模 4 同余猜想（OEIS A372527）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113603-E166-hanna-a372527-square-composition-mod-four",
+  "review_scope": {
+    "boundary_cases": "Normalization fixes degrees zero and one. The first branch includes k=0 at degree two. The second starts above one.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists. Each such series has integer coefficients with residue two at shifted powers and zero at the remaining degrees above one.",
+      "correspondence": "The predicate bundles the initial data and equation. The existence conjunct supplies a witness and both residue clauses preserve the index conditions and integer witnesses.",
+      "definitions": "A is an ordinary rational formal series with constant coefficient zero and linear coefficient one. a(n) is its coefficient of degree n.",
+      "hypotheses": "The normalized equation is the common antecedent. The zero branch adds degree above one and absence of a shifted-power representation.",
+      "reviewer": "site-review-q_tQMykRkpCREPSeskmh4Ss_SRg7PSwQV5qqvZmCZc8",
+      "scope": "The corrected A372527 modulo-four claim is the scope registered in issue #18859. Other moduli, generalized denominators, and related identities have separate coordinates.",
+      "source_statement": "OEIS COMMENTS gives both residue clauses. NAME and FORMULA (1) give the equation, and OFFSET and EXAMPLE give the initial data."
+    },
+    "dependencies": "The statement uses formal substitution at zero constant term, formal inversion of a unit series, ordinary coefficient extraction and integer congruence.",
+    "domains": "The series is over ℚ, the degree variables are natural numbers, and the congruence witnesses are integers coerced to the rational coefficient ring.",
+    "nonvacuity": "The existence conjunct supplies a solution independently of the universal claims. Degrees two and four exemplify the respective branches.",
+    "preparer": "site-publication-806a2a5991a842a27c7a9eec3c15141b7ad03209",
+    "reviewer": "site-review-q_tQMykRkpCREPSeskmh4Ss_SRg7PSwQV5qqvZmCZc8",
+    "source_sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d",
+    "target_digest": "6df9e70c7fa960a96adc98c432817a4583c315aa79a5004f0ca4184aba39673a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A372527, COMMENTS (%C), paragraph beginning “Conjecture: a(2^k + 1)”. The equation is in NAME and FORMULA (1). OFFSET and EXAMPLE give the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring issue #18859 records the correction to n > 1 in the second clause. At the cited fixed revision, D5.S1.Recurrence.Invariants.HannaSquareCompositionModFour.result proves existence and both corrected residue clauses for every normalized rational solution.",
+    "revision": "806a2a5991a842a27c7a9eec3c15141b7ad03209",
+    "sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d"
+  },
+  "source_digest": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d",
+  "sources": {
+    "README.md": {
+      "sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef hannaA372527IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    PowerSeries.subst (A ^ 2) A = X * A * (1 - 2 * A)⁻¹\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA372527IsGF A) ∧\n    ∀ A, hannaA372527IsGF A →\n      (∀ k : ℕ, ∃ m : ℤ, coeff (2 ^ k + 1) A = m ∧ m ≡ 2 [ZMOD 4]) ∧\n        ∀ n : ℕ, 1 < n → (¬ ∃ k : ℕ, n = 2 ^ k + 1) → ∃ m : ℤ, coeff n A = m ∧ m ≡ 0 [ZMOD 4]\n",
+    "state": "preparing",
+    "target_digest": "6df9e70c7fa960a96adc98c432817a4583c315aa79a5004f0ca4184aba39673a"
+  },
+  "target_id": "proposition"
+}
