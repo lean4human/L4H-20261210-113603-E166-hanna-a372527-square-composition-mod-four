@@ -24,6 +24,30 @@
           "value": "这条同余确定了每一项系数模 $4$ 的余数。一次项为 $x$，高次项的余数非零恰好发生在次数比 $2$ 的幂大 $1$ 的地方。"
         }
       },
+      "review": {
+        "boundary_cases": "Normalization fixes degrees zero and one. The first branch includes k=0 at degree two. The second starts above one.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists. Each such series has integer coefficients with residue two at shifted powers and zero at the remaining degrees above one.",
+          "correspondence": "The predicate bundles the initial data and equation. The existence conjunct supplies a witness and both residue clauses preserve the index conditions and integer witnesses.",
+          "definitions": "A is an ordinary rational formal series with constant coefficient zero and linear coefficient one. a(n) is its coefficient of degree n.",
+          "hypotheses": "The normalized equation is the common antecedent. The zero branch adds degree above one and absence of a shifted-power representation.",
+          "reviewer": "site-review-q_tQMykRkpCREPSeskmh4Ss_SRg7PSwQV5qqvZmCZc8",
+          "scope": "The corrected A372527 modulo-four claim is the scope registered in issue #18859. Other moduli, generalized denominators, and related identities have separate coordinates.",
+          "source_statement": "OEIS COMMENTS gives both residue clauses. NAME and FORMULA (1) give the equation, and OFFSET and EXAMPLE give the initial data."
+        },
+        "dependencies": "The statement uses formal substitution at zero constant term, formal inversion of a unit series, ordinary coefficient extraction and integer congruence.",
+        "domains": "The series is over ℚ, the degree variables are natural numbers, and the congruence witnesses are integers coerced to the rational coefficient ring.",
+        "evidence": {
+          "audit_sha256": "a0c81fa0781eefabead65564a9703f23c5218a7e8b3118f58e882b84ed7b14c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5988345b544bf3e29d43a2902bd1ab03cc4061132c90f6ae31ca054a2f9f1b7"
+        },
+        "nonvacuity": "The existence conjunct supplies a solution independently of the universal claims. Degrees two and four exemplify the respective branches.",
+        "preparer": "site-publication-806a2a5991a842a27c7a9eec3c15141b7ad03209",
+        "reviewer": "site-review-q_tQMykRkpCREPSeskmh4Ss_SRg7PSwQV5qqvZmCZc8",
+        "source_sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d",
+        "target_digest": "6df9e70c7fa960a96adc98c432817a4583c315aa79a5004f0ca4184aba39673a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "806a2a5991a842a27c7a9eec3c15141b7ad03209",
         "sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6df9e70c7fa960a96adc98c432817a4583c315aa79a5004f0ca4184aba39673a"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees zero and one are fixed. The zero constant coefficient passes to the inner square, allowing formal substitution.",
+      "clause": "normalization",
+      "conclusion": "The normalized series begins with x, matching the expansion in OEIS. Lean fixes its first two coefficients explicitly.",
+      "definitions": "PowerSeries ℚ is the ring of ordinary formal series over ℚ. constantCoeff and coeff 1 extract the constant and linear coefficients.",
+      "dependencies": "The denominator 1−2A has constant coefficient one. Its inverse represents the formal reciprocal of a unit series.",
+      "hypotheses": "Both zero constant coefficient and linear coefficient one are imposed on the same series, throughout the target.",
+      "nonvacuity": "The existence conjunct supplies a normalized solution satisfying the equation, so the predicate admits a witness.",
+      "quantifiers": "The predicate is on a rational formal series. The indices in the subsequent claims range over natural numbers.",
+      "scope_and_credit": "OEIS OFFSET and EXAMPLE fix the normalization. The manuscript makes the rational formal-series domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner constant term is zero for substitution. The denominator is a unit for formal inversion.",
+      "clause": "functional-equation",
+      "conclusion": "The substituted outer A equals x times A times the formal inverse of the whole denominator 1−2A.",
+      "definitions": "In PowerSeries.subst (A ^ 2) A, the inner series is A squared and the outer series is A. X represents x.",
+      "dependencies": "The equation uses formal-series substitution and inverse. No other OEIS formula is an additional hypothesis.",
+      "hypotheses": "The normalized constant coefficient makes the inner square have zero constant coefficient, and the denominator has constant coefficient one.",
+      "nonvacuity": "The first conjunct requires a witness satisfying the equation together with both initial coefficients.",
+      "quantifiers": "The equality applies to one fixed series A, both the existential witness and each A in the universal residue assertion.",
+      "scope_and_credit": "This is OEIS NAME and FORMULA (1). Its interpretation in the manuscript is formal and coefficientwise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness begins with x, with degrees zero and one fixed before any higher coefficient congruence is asserted.",
+      "clause": "normalized-existence",
+      "conclusion": "The proposition requires at least one normalized solution independently of the universal residue conditions.",
+      "definitions": "The generating-series predicate combines two initial coefficient conditions and the square-composition equation.",
+      "dependencies": "This clause uses the normalized generating-series predicate. Normalized uniqueness is proved internally upstream.",
+      "hypotheses": "The existence clause is unconditional and the witness meets all parts of the common predicate.",
+      "nonvacuity": "An existential conjunct makes the universal claim nonvacuous. The fixed upstream theorem proves that conjunct.",
+      "quantifiers": "The existential binder ranges over A of type PowerSeries ℚ, inferred from the predicate's declared domain.",
+      "scope_and_credit": "The source describes its generating series in FORMULA (1) and EXAMPLE. The frozen formulation makes normalized existence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficient notation applies to degrees zero and one, and the separate residue conditions cover degrees above one.",
+      "clause": "every-solution-and-coefficients",
+      "conclusion": "Both residue clauses lie in the scope of the same universally quantified normalized series.",
+      "definitions": "For each bound A, a(n) is its ordinary degree-n coefficient and is expressed by coeff in both branches.",
+      "dependencies": "Coefficient extraction is ordinary. The fixed upstream uniqueness lemma also identifies all normalized solutions.",
+      "hypotheses": "The antecedent for each A is exactly the shared normalized generating-series predicate.",
+      "nonvacuity": "The independently asserted existence gives a series in the restricted domain, to which both clauses apply.",
+      "quantifiers": "The binder quantifies every rational formal series and restricts the conclusion to those satisfying the predicate.",
+      "scope_and_credit": "OEIS FORMULA defines a(n) through its ordinary generating series. The frozen text states the scope over all normalized solutions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the index is two. Every admissible k gives an index at least two, outside the two normalized initial degrees.",
+      "clause": "shifted-powers-residue-two",
+      "conclusion": "The coefficient at that index equals an integer with residue two modulo four, witnessed by the same m.",
+      "definitions": "The index is two to the power k plus one. The rational coefficient equals the cast of the integer m.",
+      "dependencies": "The clause uses natural exponentiation, ordinary coefficient extraction, coercion to the rationals and integer congruence.",
+      "hypotheses": "The series must satisfy the shared generating-series predicate. Any natural k is allowed, including zero.",
+      "nonvacuity": "A normalized series exists by the first conjunct and k=0 is an admissible index. OEIS lists a(2)=2.",
+      "quantifiers": "For each normalized A and every natural k, an integer m witnesses the coefficient value and its congruence.",
+      "scope_and_credit": "The first COMMENTS clause supplies the shifted index, nonnegative exponent, residue and modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corrected cutoff excludes n=1, whose coefficient is one. Degree four qualifies because three is not a power of two.",
+      "clause": "other-degrees-residue-zero",
+      "conclusion": "Each qualifying coefficient is an integer multiple of four, expressed by an integer witness and its congruence.",
+      "definitions": "The rational coefficient equals the cast of an integer m. This same m is congruent to zero modulo four.",
+      "dependencies": "The absent representation partitions the degrees above one together with the shifted-power branch.",
+      "hypotheses": "The shared predicate on A is assumed. The index must be above one and fail the shifted-power representation.",
+      "nonvacuity": "The explicit existence conjunct gives a series, and four is in the second branch. OEIS lists a(4)=24.",
+      "quantifiers": "For each normalized A, n ranges over natural numbers above one, excluding the existence of any natural k with n=2 ^ k + 1.",
+      "scope_and_credit": "The second COMMENTS clause supplies the zero residue and index exclusion. Issue #18859 records the strict cutoff n>1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one, coefficient one conflicts with the printed zero-residue branch. Degree zero also lies outside both branches.",
+      "clause": "printed-endpoint-and-correction",
+      "conclusion": "The proposition asserts zero residue at other degrees above one. The manuscript explains the exclusion of the endpoint.",
+      "definitions": "The note compares the printed bound with the strict inequality 1 < n in Lean, under the initial condition coeff 1 A = 1.",
+      "dependencies": "The endpoint reasoning uses OFFSET and EXAMPLE and the bound 2 ^ k ≥ 1 from the natural exponent domain.",
+      "hypotheses": "The corrected clause assumes the strict cutoff. The generating-series predicate still requires a(1)=1.",
+      "nonvacuity": "The normalized existence conjunct ensures the domain is inhabited and the endpoint conflict concerns an actual coefficient.",
+      "quantifiers": "The printed positive-index range includes n=1, which cannot have the form 2 ^ k + 1 for natural k.",
+      "scope_and_credit": "Paul D. Hanna's COMMENTS prints n>0. The frozen manuscript explicitly adopts n>1 from TrureTuring issue #18859.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5988345b544bf3e29d43a2902bd1ab03cc4061132c90f6ae31ca054a2f9f1b7",
+  "repository": "lean4human/L4H-20261210-113603-E166-hanna-a372527-square-composition-mod-four",
+  "reviewer_operation": "site-review-q_tQMykRkpCREPSeskmh4Ss_SRg7PSwQV5qqvZmCZc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the normalized rational formal-series equation, existence and both integer-witness residue clauses for every normalized solution. The index hypotheses capture the full partition above one. The original OEIS bound n>0 is corrected to n>1 because the first coefficient is one, as recorded in issue #18859. The fixed upstream result has the same complete corrected scope.",
+  "source_digest": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d",
+  "target_id": "proposition"
+}
