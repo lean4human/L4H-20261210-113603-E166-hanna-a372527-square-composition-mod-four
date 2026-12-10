@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113603-E166-hanna-a372527-square-composition-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that at least one formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfies\n$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$\nFor every such series, put $a(n)=[x^n]A(x)$. Prove that for every integer $k\\ge 0$, the coefficient $a(2^k+1)$ is an integer congruent to $2$ modulo $4$. For every integer $n>1$ that has no representation $n=2^k+1$ with $k\\ge 0$, prove that $a(n)$ is an integer congruent to $0$ modulo $4$.\n\nOEIS prints $n>0$ in the second clause, but its first term is $a(1)=1$. This statement adopts the endpoint correction $n>1$.",
+          "title": "Hanna’s square-composition congruence modulo 4 (OEIS A372527)",
+          "value": "The congruence determines every coefficient modulo $4$. The linear term is $x$, and the higher terms with nonzero residue occur precisely in degrees one more than a power of two."
+        },
+        "zh": {
+          "statement": "证明至少存在一个形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，满足 $A(0)=0$、$[x]A(x)=1$ 以及\n$$\nA\\bigl(A(x)^2\\bigr)=\\frac{xA(x)}{1-2A(x)}.\n$$\n对每个这样的级数，记 $a(n)=[x^n]A(x)$。证明对每个整数 $k\\ge 0$，系数 $a(2^k+1)$ 是与 $2$ 模 $4$ 同余的整数。再证明对每个无法写成 $n=2^k+1$（$k\\ge 0$）的整数 $n>1$，系数 $a(n)$ 是与 $0$ 模 $4$ 同余的整数。\n\nOEIS 原文的第二条写作 $n>0$，但该条目给出的首项为 $a(1)=1$。本题将第二条的范围修正为 $n>1$。",
+          "title": "Hanna 的平方复合模 4 同余猜想（OEIS A372527）",
+          "value": "这条同余确定了每一项系数模 $4$ 的余数。一次项为 $x$，高次项的余数非零恰好发生在次数比 $2$ 的幂大 $1$ 的地方。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A372527, COMMENTS (%C), paragraph beginning “Conjecture: a(2^k + 1)”. The equation is in NAME and FORMULA (1). OFFSET and EXAMPLE give the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the OEIS conjecture. TrureTuring issue #18859 records the correction to n > 1 in the second clause. At the cited fixed revision, D5.S1.Recurrence.Invariants.HannaSquareCompositionModFour.result proves existence and both corrected residue clauses for every normalized rational solution.",
+        "revision": "806a2a5991a842a27c7a9eec3c15141b7ad03209",
+        "sha256": "fa77cba7586648164d7d9625bf33c68513f54f3e11fa79dd1699c28b7e22e30d"
+      },
+      "state": "preparing",
+      "target_digest": "6df9e70c7fa960a96adc98c432817a4583c315aa79a5004f0ca4184aba39673a"
+    }
+  }
 }
